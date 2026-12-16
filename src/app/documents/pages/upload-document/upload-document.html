@@ -1,0 +1,52 @@
+<div class="upload-container">
+	<mat-card class="modern-card">
+		<mat-card-header>
+			<mat-card-title>Upload Knowledge Base</mat-card-title>
+			<mat-card-subtitle>Add PDF documents to your RAG system for instant analysis.</mat-card-subtitle>
+		</mat-card-header>
+
+		<mat-card-content>
+			<!-- Modernized File Upload Area -->
+			<label class="drop-zone" [class.disabled]="isUploading()" [class.has-file]="selectedFile()">
+				<input type="file" accept=".pdf" (change)="fileChanged($event)" [disabled]="isUploading()" />
+
+				<mat-icon class="material-symbols-outlined">upload_file</mat-icon>
+
+				<div class="drop-zone-text">
+					@if (selectedFile()) {
+					<span class="file-name">{{ selectedFile()?.name }}</span>
+					<span class="change-link">Click to change file</span>
+					} @else {
+					<span class="primary-text">Click to upload or drag and drop</span>
+					<span class="secondary-text">PDF files only (max 10MB)</span>
+					}
+				</div>
+			</label>
+
+			<!-- Refined Form Field -->
+			<mat-form-field appearance="outline" class="modern-field">
+				<mat-label>Document Category</mat-label>
+				<mat-icon matPrefix class="material-symbols-outlined">category</mat-icon>
+				<input
+					matInput
+					[value]="category()"
+					(input)="onCategoryChange($event)"
+					[disabled]="isUploading()"
+					placeholder="e.g. Finance, Legal, Tech"
+				/>
+			</mat-form-field>
+		</mat-card-content>
+
+		<mat-card-actions align="end">
+			<button class="modern-upload-btn" (click)="upload()" [disabled]="!selectedFile() || isUploading()">
+				@if (isUploading()) {
+				<mat-spinner diameter="18" strokeWidth="3"></mat-spinner>
+				<span>Uploading...</span>
+				} @else {
+				<mat-icon class="material-symbols-outlined">publish</mat-icon>
+				<span>Process Document</span>
+				}
+			</button>
+		</mat-card-actions>
+	</mat-card>
+</div>

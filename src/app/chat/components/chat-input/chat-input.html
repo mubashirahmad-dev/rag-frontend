@@ -1,0 +1,25 @@
+<div class="input-wrapper">
+	<div class="floating-bar">
+		<div class="input-container">
+			<textarea
+				cdkTextareaAutosize
+				[(ngModel)]="text"
+				placeholder="How can AI help you today?"
+				(keydown.enter)="handleEnter($event)"
+				[class.inactive]="disabled()"
+			></textarea>
+
+			<div class="toolbar">
+				<div class="left-tools">
+					<button class="tool-btn"><mat-icon>attach_file</mat-icon></button>
+					<button class="tool-btn"><mat-icon>language</mat-icon> <span>Search</span></button>
+				</div>
+
+				<button class="send-pill" [class.active]="text().length > 0" (click)="submit()">
+					<mat-icon>arrow_upward</mat-icon>
+				</button>
+			</div>
+		</div>
+	</div>
+	<div class="legal">AI can make mistakes. Please check important info.</div>
+</div>

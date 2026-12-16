@@ -1,0 +1,81 @@
+:host {
+	display: block;
+	width: 100%;
+}
+
+.message-row {
+	display: flex;
+	width: 100%;
+	margin-bottom: 24px;
+	transition: all 0.2s ease;
+
+	&.user {
+		justify-content: flex-end !important;
+
+		.body {
+			max-width: 100%;
+			background-color: #f3f3ee;
+			border: 1px solid rgba(0, 0, 0, 0.05);
+			border-radius: 18px;
+			padding: 12px 20px;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+			color: #1a1a1a;
+			line-height: 1.5;
+		}
+	}
+
+	&.ai {
+		justify-content: flex-start;
+
+		.body {
+			max-width: 85%;
+			background: transparent !important;
+			border: none;
+			padding: 12px 0;
+			color: #1a1a1a;
+			line-height: 1.7;
+			font-size: 16px;
+		}
+	}
+}
+
+.message-content {
+	flex: 1;
+	min-width: 0;
+	justify-content: end;
+}
+
+.body {
+	font-size: 16px;
+	line-height: 1.65;
+	color: #374151;
+	white-space: pre-wrap;
+	word-wrap: break-word;
+}
+
+.message-actions {
+	display: flex;
+	gap: 4px;
+	margin-top: 12px;
+	opacity: 0;
+	transition: opacity 0.2s;
+
+	button {
+		width: 32px;
+		height: 32px;
+		line-height: 32px;
+		color: var(--text-muted);
+		background: transparent !important;
+		border: 0;
+		cursor: pointer;
+		align-items: center;
+
+		mat-icon {
+			font-size: 16px;
+		}
+	}
+}
+
+.message-row:hover .message-actions {
+	opacity: 1;
+}

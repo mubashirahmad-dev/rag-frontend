@@ -1,0 +1,9 @@
+<div class="page">
+	<div class="window">
+		<app-chat-window [messages]="messages()" [loading]="isSending()" />
+	</div>
+
+	<div class="input">
+		<app-chat-input [disabled]="isSending()" (send)="send($event)" />
+	</div>
+</div>

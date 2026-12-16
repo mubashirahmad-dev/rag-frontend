@@ -1,0 +1,350 @@
+{
+	"x-generator": "NSwag v14.6.3.0 (NJsonSchema v11.5.2.0 (Newtonsoft.Json v13.0.0.0))",
+	"openapi": "3.0.0",
+	"info": {
+		"title": "Api",
+		"version": "1.0.0"
+	},
+	"servers": [
+		{
+			"url": "https://localhost:7051"
+		}
+	],
+	"paths": {
+		"/chat": {
+			"post": {
+				"tags": ["Chat"],
+				"operationId": "ApiEndpointsChatEndpoint",
+				"requestBody": {
+					"x-name": "Command",
+					"description": "",
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ApplicationChatCommand"
+							}
+						}
+					},
+					"required": true,
+					"x-position": 1
+				},
+				"responses": {
+					"200": {
+						"description": "Success",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ApplicationChatResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/documents": {
+			"post": {
+				"tags": ["Documents"],
+				"operationId": "ApiEndpointsCreateDocumentEndpoint",
+				"requestBody": {
+					"x-name": "Command",
+					"description": "",
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ApplicationDocumentsCreateDocumentCommand"
+							}
+						}
+					},
+					"required": true,
+					"x-position": 1
+				},
+				"responses": {
+					"200": {
+						"description": "Success",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ApplicationDocumentsCreateDocumentResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/embeddings": {
+			"post": {
+				"tags": ["Embeddings"],
+				"summary": "Generate embeddings",
+				"description": "Generate semantic vector dimensions for text.",
+				"operationId": "ApiEndpointsGenerateEmbeddingsEndpoint",
+				"requestBody": {
+					"x-name": "Command",
+					"description": "",
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ApplicationEmbeddingsGenerateEmbeddingCommand"
+							}
+						}
+					},
+					"required": true,
+					"x-position": 1
+				},
+				"responses": {
+					"200": {
+						"description": "Success",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ApplicationEmbeddingsGenerateEmbeddingResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/ping": {
+			"get": {
+				"tags": ["Ping"],
+				"operationId": "ApiEndpointsPingEndpoint",
+				"responses": {
+					"200": {
+						"description": "Success",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "string"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/search": {
+			"post": {
+				"tags": ["Search"],
+				"operationId": "ApiEndpointsSearchDocumentsEndpoint",
+				"requestBody": {
+					"x-name": "Query",
+					"description": "",
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ApplicationDocumentsSearchDocumentQuery"
+							}
+						}
+					},
+					"required": true,
+					"x-position": 1
+				},
+				"responses": {
+					"200": {
+						"description": "Success",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"$ref": "#/components/schemas/ApplicationDocumentsSearchDocumentResponse"
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/chat/stream": {
+			"get": {
+				"tags": ["Chat"],
+				"operationId": "ApiEndpointsStreamChatEndpoint",
+				"parameters": [
+					{
+						"name": "question",
+						"in": "query",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "category",
+						"in": "query",
+						"schema": {
+							"type": "string",
+							"nullable": true
+						}
+					}
+				],
+				"responses": {
+					"204": {
+						"description": "No Content"
+					}
+				}
+			}
+		},
+		"/documents/upload": {
+			"post": {
+				"tags": ["Documents"],
+				"operationId": "ApiEndpointsUploadDocumentEndpoint",
+				"requestBody": {
+					"x-name": "UploadDocumentRequest",
+					"description": "",
+					"content": {
+						"multipart/form-data": {
+							"schema": {
+								"$ref": "#/components/schemas/ApiEndpointsUploadDocumentRequest"
+							}
+						}
+					},
+					"required": true,
+					"x-position": 1
+				},
+				"responses": {
+					"200": {
+						"description": "Success",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ApplicationDocumentsUploadDocumentResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"components": {
+		"schemas": {
+			"ApplicationChatResponse": {
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"answer": {
+						"type": "string"
+					}
+				}
+			},
+			"ApplicationChatCommand": {
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"question": {
+						"type": "string"
+					},
+					"category": {
+						"type": "string",
+						"nullable": true
+					}
+				}
+			},
+			"ApplicationDocumentsCreateDocumentResponse": {
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"id": {
+						"type": "integer",
+						"format": "int32"
+					}
+				}
+			},
+			"ApplicationDocumentsCreateDocumentCommand": {
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"text": {
+						"type": "string"
+					}
+				}
+			},
+			"ApplicationEmbeddingsGenerateEmbeddingResponse": {
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"dimensions": {
+						"type": "integer",
+						"format": "int32"
+					}
+				}
+			},
+			"ApplicationEmbeddingsGenerateEmbeddingCommand": {
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"text": {
+						"type": "string"
+					}
+				}
+			},
+			"ApplicationDocumentsSearchDocumentResponse": {
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"content": {
+						"type": "string"
+					},
+					"score": {
+						"type": "number",
+						"format": "double"
+					}
+				}
+			},
+			"ApplicationDocumentsSearchDocumentQuery": {
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"queryText": {
+						"type": "string"
+					},
+					"topK": {
+						"type": "integer",
+						"format": "int32"
+					}
+				}
+			},
+			"ApplicationChatStreamCommand": {
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ApplicationDocumentsUploadDocumentResponse": {
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"isSuccess": {
+						"type": "boolean"
+					},
+					"chunksStored": {
+						"type": "integer",
+						"format": "int32"
+					}
+				}
+			},
+			"ApiEndpointsUploadDocumentRequest": {
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"file": {
+						"type": "string",
+						"format": "binary"
+					},
+					"category": {
+						"type": "string"
+					}
+				}
+			}
+		},
+		"securitySchemes": {
+			"JWTBearerAuth": {
+				"type": "http",
+				"description": "Enter a JWT token to authorize the requests...",
+				"scheme": "Bearer",
+				"bearerFormat": "JWT"
+			}
+		}
+	}
+}

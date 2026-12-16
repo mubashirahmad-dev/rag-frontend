@@ -1,0 +1,158 @@
+mat-sidenav-container {
+	height: 100vh;
+}
+
+mat-sidenav {
+	width: 260px;
+	background-color: #f9f9f8;
+	border-right: 1px solid rgba(0, 0, 0, 0.05);
+	transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+	overflow: hidden;
+
+	&.collapsed {
+		width: 64px;
+	}
+}
+
+::ng-deep .mat-drawer-inner-container {
+	width: inherit;
+	transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+	overflow: hidden;
+}
+
+::ng-deep .mat-drawer-container {
+	display: flex !important;
+}
+
+::ng-deep .mat-drawer {
+	position: relative !important; // takes it out of overlay positioning
+}
+
+::ng-deep .mat-drawer-content {
+	position: relative !important;
+	flex: 1 !important;
+	min-width: 0 !important;
+	margin-left: 0 !important; // let flexbox handle spacing, not margin
+	transition: none !important; // flex handles it, no margin to animate
+}
+
+.sidebar-header {
+	padding: 16px 12px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	min-height: 56px;
+
+	.logo {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-weight: 700;
+		color: #1a1a1a;
+		white-space: nowrap;
+		overflow: hidden;
+		transition: opacity 0.2s ease;
+
+		&.hidden {
+			opacity: 0;
+			width: 0;
+			pointer-events: none;
+		}
+	}
+}
+
+.nav-wrapper {
+	flex: 1;
+	padding: 0 8px;
+}
+
+.nav-item {
+	margin-bottom: 4px !important;
+	border-radius: 8px !important;
+	height: 44px !important;
+	transition: background 0.2s ease;
+
+	mat-icon {
+		color: #666;
+		font-size: 20px;
+		width: 20px;
+		height: 20px;
+		margin-right: 0; // let mat-list-item handle spacing
+	}
+
+	span {
+		font-size: 14px;
+		font-weight: 500;
+		color: #444;
+		white-space: nowrap;
+		overflow: hidden;
+		transition: opacity 0.15s ease;
+
+		&.hidden {
+			opacity: 0;
+			width: 0;
+			pointer-events: none;
+		}
+	}
+
+	&:hover {
+		background-color: rgba(0, 0, 0, 0.04) !important;
+	}
+}
+
+.active-link {
+	background-color: #ececeb !important;
+
+	mat-icon {
+		color: #1a1a1a;
+	}
+
+	span {
+		color: #1a1a1a;
+		font-weight: 600;
+	}
+}
+
+mat-sidenav-content {
+	background: #ffffff;
+	transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	display: flex;
+	flex-direction: column;
+}
+
+.main-content-container {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+
+	router-outlet + * {
+		flex: 1;
+		min-height: 0;
+	}
+}
+
+.icon-btn {
+	background: transparent;
+	border: none;
+	padding: 8px;
+	border-radius: 8px;
+	cursor: pointer;
+	color: #666;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition: all 0.2s;
+
+	&:hover {
+		background-color: rgba(0, 0, 0, 0.05);
+		color: #1a1a1a;
+	}
+
+	// targets the <span class="material-symbols-outlined"> inside
+	.material-symbols-outlined {
+		font-size: 20px;
+		line-height: 1;
+	}
+}

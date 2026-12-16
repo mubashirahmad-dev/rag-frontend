@@ -1,0 +1,9 @@
+<div class="page">
+	<div class="window" #scrollContainer>
+		<app-chat-window [messages]="messages()" />
+	</div>
+
+	<div class="input">
+		<app-chat-input (send)="send($event)" [disabled]="isSending()" />
+	</div>
+</div>

@@ -1,0 +1,22 @@
+:host {
+	display: flex;
+	flex-direction: column;
+	height: 100%; // Change 100vh to 100% so it fits inside chat-page
+}
+
+.scroll-viewport {
+	flex: 1;
+	overflow-y: auto;
+	scroll-behavior: smooth;
+	display: flex;
+	justify-content: center;
+}
+
+.chat-container {
+	width: 100%;
+	max-width: 840px; // The "Golden Width" for readability
+	padding: 60px 24px 150px 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 24px; // Significant spacing between exchanges
+}

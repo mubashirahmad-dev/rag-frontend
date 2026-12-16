@@ -1,0 +1,61 @@
+<mat-sidenav-container autosize>
+	<mat-sidenav mode="side" [opened]="true" [class.collapsed]="!isSidebarOpened()">
+		<div class="sidebar-header">
+			<div class="logo" [class.hidden]="!isSidebarOpened()">
+				<mat-icon class="logo-icon">network_intel_node</mat-icon>
+				<span>Zayntara RAG Demo</span>
+			</div>
+			<button class="icon-btn" (click)="toggleSidebar()">
+				<span class="material-symbols-outlined">
+					{{ isSidebarOpened() ? 'left_panel_close' : 'left_panel_open' }}
+				</span>
+			</button>
+		</div>
+
+		<div class="nav-wrapper">
+			<mat-nav-list>
+				<a
+					mat-list-item
+					routerLink="/chat"
+					routerLinkActive="active-link"
+					class="nav-item"
+					[matTooltip]="isSidebarOpened() ? '' : 'Normal Chat'"
+					matTooltipPosition="right"
+				>
+					<mat-icon matListItemIcon>chat_bubble_outline</mat-icon>
+					<span matListItemTitle [class.hidden]="!isSidebarOpened()"> Normal Chat</span>
+				</a>
+
+				<a
+					mat-list-item
+					routerLink="/stream-chat"
+					routerLinkActive="active-link"
+					class="nav-item"
+					[matTooltip]="isSidebarOpened() ? '' : 'Stream Chat'"
+					matTooltipPosition="right"
+				>
+					<mat-icon matListItemIcon>waves</mat-icon>
+					<span matListItemTitle [class.hidden]="!isSidebarOpened()"> Stream Chat</span>
+				</a>
+
+				<a
+					mat-list-item
+					routerLink="/documents/upload"
+					routerLinkActive="active-link"
+					class="nav-item"
+					[matTooltip]="isSidebarOpened() ? '' : 'Upload Document'"
+					matTooltipPosition="right"
+				>
+					<mat-icon matListItemIcon>upload_file</mat-icon>
+					<span matListItemTitle [class.hidden]="!isSidebarOpened()"> Upload Document</span>
+				</a>
+			</mat-nav-list>
+		</div>
+	</mat-sidenav>
+
+	<mat-sidenav-content>
+		<div class="main-content-container">
+			<router-outlet />
+		</div>
+	</mat-sidenav-content>
+</mat-sidenav-container>
